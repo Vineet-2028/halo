@@ -78,6 +78,17 @@ Mixing sources has side effects:
   a pre-processed dataset is detected only at a single path. Point `dataset` at
   a single path to use either.
 
+### Replacing a local S3 download
+
+`halo run s3 download --overwrite` replaces the existing local directory
+in place. If the transfer fails after the directory is removed, the
+previous copy is not restored. To preserve it, download to a separate
+directory and replace the existing copy only after the transfer succeeds.
+
+See [S3 Utilities](../agent-docs/data/s3-utilities.md) ↗ for details.
+
+
+
 ## Preprocess large corpora once
 
 Tokenizing and packing a large corpus on the fly costs startup time on every
